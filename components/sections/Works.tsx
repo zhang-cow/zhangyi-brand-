@@ -2,79 +2,72 @@ import { Container } from "@/components/core/Container";
 import { Section } from "@/components/core/Section";
 import { FadeIn } from "@/components/core/FadeIn";
 import { VideoGrid } from "@/components/interactive/VideoGrid";
-import { BannerGrid } from "@/components/interactive/BannerGrid";
+import { WeChatCard } from "@/components/interactive/WeChatCard";
 import { XiaohongshuCard } from "@/components/interactive/XiaohongshuCard";
 import {
   siteContent,
   tripVideos,
-  tripBanners,
+  wechatArticle,
   xiaohongshu,
 } from "@/content/content";
 
-/**
- * Chapter 03 — Selected Works. The core of the site.
- * One short line per project, then the work speaks for itself.
- * Order: AI video → banners → content (Xiaohongshu).
- */
 export function Works() {
-  const { chapter3 } = siteContent;
-  const [videoWork, bannerWork, contentWork] = chapter3.works;
+  const { works } = siteContent;
 
   return (
     <Section id="works">
-      <Container className="w-full">
-        {/* Chapter opening */}
-        <div className="max-w-prose">
-          <FadeIn as="p" className="text-small uppercase tracking-widest text-muted">
-            {chapter3.subtitleEN}
-          </FadeIn>
-          <FadeIn as="h2" delay={80} className="mt-3 text-h2 text-ink">
-            {chapter3.title}
-          </FadeIn>
-          <FadeIn delay={140} className="mt-8 space-y-1 text-body text-muted">
-            {chapter3.intro.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </FadeIn>
-        </div>
+      <Container>
+        <FadeIn>
+          <div className="mb-16">
+            <p className="text-small uppercase tracking-widest text-muted mb-3">
+              {works.subtitle}
+            </p>
+            <h2 className="text-h2 text-ink">{works.title}</h2>
+          </div>
+        </FadeIn>
 
-        {/* Project 01 — Trip.com AI Video */}
-        <div className="mt-24">
-          <FadeIn className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <h3 className="text-h3 text-ink">{videoWork.title}</h3>
-            <p className="max-w-md text-caption text-muted">
-              {videoWork.description.join("")}
+        {/* AIGC 作品：Trip.com 视频 */}
+        <div className="mb-24">
+          <FadeIn>
+            <h3 className="text-h3 text-ink mb-4">{works.aigc.title}</h3>
+            <p className="text-body text-muted mb-8 max-w-prose">
+              {works.aigc.description}
             </p>
           </FadeIn>
-          <FadeIn>
+          <FadeIn delay={120}>
             <VideoGrid videos={tripVideos} />
           </FadeIn>
         </div>
 
-        {/* Project 02 — Trip Banner */}
-        <div className="mt-24">
-          <FadeIn className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <h3 className="text-h3 text-ink">{bannerWork.title}</h3>
-            <p className="max-w-md text-caption text-muted">
-              {bannerWork.description.join("")}
-            </p>
-          </FadeIn>
-          <FadeIn>
-            <BannerGrid banners={tripBanners} />
-          </FadeIn>
-        </div>
-
-        {/* Project 03 — Xiaohongshu: text left, screenshot right */}
-        <div className="mt-24 grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <FadeIn>
-            <h3 className="text-h3 text-ink">{contentWork.title}</h3>
-            <p className="mt-6 text-body leading-relaxed text-muted">
-              {contentWork.description.join("")}
-            </p>
-          </FadeIn>
-          <FadeIn delay={120} className="flex justify-center lg:justify-end">
-            <XiaohongshuCard profile={xiaohongshu} />
-          </FadeIn>
+        {/* 内容作品：公众号 + 小红书 */}
+        <div className="space-y-16">
+          {works.content.map((item, idx) => (
+            <FadeIn key={idx} delay={idx * 100}>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                  <h3 className="text-h3 text-ink mb-4">{item.platform}</h3>
+                  <p className="text-body text-muted leading-relaxed mb-6">
+                    {item.description}
+                  </p>
+                  <a
+                    href={idx === 0 ? wechatArticle.url : xiaohongshu.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block px-6 py-2 bg-green-primary text-white rounded-pill text-caption font-semibold hover:bg-green-primary/90 transition-colors"
+                  >
+                    {item.linkText}
+                  </a>
+                </div>
+                <div className="flex justify-center lg:justify-end">
+                  {idx === 0 ? (
+                    <WeChatCard article={wechatArticle} />
+                  ) : (
+                    <XiaohongshuCard profile={xiaohongshu} />
+                  )}
+                </div>
+              </div>
+            </FadeIn>
+          ))}
         </div>
       </Container>
     </Section>

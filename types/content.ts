@@ -41,4 +41,5 @@ export interface XiaohongshuProfile {
 export interface ContactInfo {
   email: string;
   phone: string;
+  wechat: string;
 }

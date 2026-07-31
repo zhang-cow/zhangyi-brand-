@@ -1,27 +1,27 @@
-import { Header } from "@/components/core/Header";
-import { Footer } from "@/components/core/Footer";
+import { PillNav } from "@/components/core/PillNav";
 import { Hero } from "@/components/sections/Hero";
-import { Creation } from "@/components/sections/Creation";
+import { Education } from "@/components/sections/Education";
+import { Experience } from "@/components/sections/Experience";
 import { Works } from "@/components/sections/Works";
-import { Unknown } from "@/components/sections/Unknown";
-import { StillBecoming } from "@/components/sections/StillBecoming";
+import { SkillsLife } from "@/components/sections/SkillsLife";
+import { Contact } from "@/components/sections/Contact";
 
 /**
- * Single-page scroll. Chapter order is fixed:
- * 01 Hero → 02 First Creation → 03 Selected Works → 04 Choosing the Unknown → 05 Still Becoming
+ * 六段式求职作品集
+ * 01 关于我 → 02 教育背景 → 03 工作经历 → 04 个人作品 → 05 技能与爱好 → 06 联系我
  */
 export default function Page() {
   return (
     <>
-      <Header />
+      <PillNav />
       <main>
         <Hero />
-        <Creation />
+        <Education />
+        <Experience />
         <Works />
-        <Unknown />
-        <StillBecoming />
+        <SkillsLife />
+        <Contact />
       </main>
-      <Footer />
     </>
   );
 }

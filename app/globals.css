@@ -7,14 +7,17 @@
   --page-x-laptop: 80px;
   --page-x-tablet: 48px;
   --page-x-mobile: 24px;
+  --green-primary: #4ca97b;
+  --green-dark: #1b3b2a;
+  --muted: #5b6b62;
 }
 
 html {
-  scroll-behavior: auto; /* Lenis handles smooth scrolling */
+  scroll-behavior: auto;
 }
 
 body {
-  background-color: #ffffff;
+  background: linear-gradient(to bottom, #F2FBF5, #E8F5EE, #FCFDF9);
   color: #111111;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -53,5 +56,6 @@ html.lenis body {
 
 /* Selection */
 ::selection {
-  background: rgba(15, 118, 110, 0.12);
+  background: rgba(76, 169, 123, 0.2);
+  color: inherit;
 }
