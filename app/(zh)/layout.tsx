@@ -1,29 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_SC } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
+import { fontVars } from "../fonts";
 import { SmoothScroll } from "@/components/core/SmoothScroll";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
-// Noto Sans SC stands in for HarmonyOS Sans until the licensed font is added.
-const notoSansSC = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-  variable: "--font-noto-sans-sc",
-});
 
 export const metadata: Metadata = {
   title: "张怡 — 走进未知，创造价值",
   description: "Turning the unfamiliar into value. 张怡的个人品牌网站。",
+  alternates: {
+    canonical: "/",
+    languages: { "en": "/en/", "zh-CN": "/" },
+  },
   openGraph: {
     title: "张怡 — 走进未知，创造价值",
     description: "Turning the unfamiliar into value.",
     type: "website",
+    locale: "zh_CN",
   },
 };
 
@@ -33,13 +24,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default function ZhLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-CN" className={`${inter.variable} ${notoSansSC.variable}`}>
+    <html lang="zh-CN" className={fontVars}>
       <body className="font-sans antialiased">
         <SmoothScroll />
         {children}

@@ -9,7 +9,13 @@ import { SmartImage } from "./SmartImage";
  * Cover + title, clicking opens the original article in a new tab.
  * No preview popup, no embedded browser.
  */
-export function WeChatCard({ article }: { article: WeChatArticle }) {
+export function WeChatCard({
+  article,
+  label = "微信公众号 · 阅读原文",
+}: {
+  article: WeChatArticle;
+  label?: string;
+}) {
   const ready = Boolean(article.url);
 
   const inner = (
@@ -26,7 +32,7 @@ export function WeChatCard({ article }: { article: WeChatArticle }) {
         </div>
       </div>
       <div className="mt-5 flex items-center justify-between gap-4">
-        <p className="text-small text-muted">微信公众号 · 阅读原文</p>
+        <p className="text-small text-muted">{label}</p>
         <ArrowUpRight className="h-6 w-6 shrink-0 text-muted transition-colors group-hover:text-ink" />
       </div>
       {article.title && (

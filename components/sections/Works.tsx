@@ -4,15 +4,11 @@ import { FadeIn } from "@/components/core/FadeIn";
 import { VideoGrid } from "@/components/interactive/VideoGrid";
 import { WeChatCard } from "@/components/interactive/WeChatCard";
 import { XiaohongshuCard } from "@/components/interactive/XiaohongshuCard";
-import {
-  siteContent,
-  tripVideos,
-  wechatArticle,
-  xiaohongshu,
-} from "@/content/content";
+import { getCopy, getAssets, type Locale } from "@/content/i18n";
 
-export function Works() {
-  const { works } = siteContent;
+export function Works({ locale = "zh" }: { locale?: Locale }) {
+  const { works } = getCopy(locale);
+  const { tripVideos, wechatArticle, xiaohongshu } = getAssets(locale);
 
   return (
     <Section id="works">
@@ -60,9 +56,15 @@ export function Works() {
                 </div>
                 <div className="flex justify-center lg:justify-end">
                   {idx === 0 ? (
-                    <WeChatCard article={wechatArticle} />
+                    <WeChatCard
+                      article={wechatArticle}
+                      label={works.wechatCardLabel}
+                    />
                   ) : (
-                    <XiaohongshuCard profile={xiaohongshu} />
+                    <XiaohongshuCard
+                      profile={xiaohongshu}
+                      label={works.xiaohongshuCardLabel}
+                    />
                   )}
                 </div>
               </div>

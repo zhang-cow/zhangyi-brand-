@@ -2,10 +2,11 @@ import { Container } from "@/components/core/Container";
 import { FadeIn } from "@/components/core/FadeIn";
 import { SmartImage } from "@/components/core/SmartImage";
 import { Sheep } from "@/components/core/Sheep";
-import { siteContent, heroPortrait } from "@/content/content";
+import { getCopy, getAssets, type Locale } from "@/content/i18n";
 
-export function Hero() {
-  const { hero } = siteContent;
+export function Hero({ locale = "zh" }: { locale?: Locale }) {
+  const { hero } = getCopy(locale);
+  const { heroPortrait } = getAssets(locale);
 
   return (
     <section
@@ -19,7 +20,7 @@ export function Hero() {
             <FadeIn>
               <h1 className="text-h1 tracking-tight text-ink">{hero.greeting}</h1>
               <p className="mt-6 text-h3 font-semibold tracking-tight text-green-primary">
-                {hero.sloganCN}
+                {hero.slogan}
               </p>
             </FadeIn>
 
@@ -46,7 +47,7 @@ export function Hero() {
                     d="M19 14l-7 7m0 0l-7-7m7 7V3"
                   />
                 </svg>
-                <span>向下滑动了解更多</span>
+                <span>{hero.scrollHint}</span>
               </div>
             </FadeIn>
           </div>

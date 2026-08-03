@@ -5,11 +5,12 @@ import { Container } from "@/components/core/Container";
 import { Section } from "@/components/core/Section";
 import { FadeIn } from "@/components/core/FadeIn";
 import { SmartImage } from "@/components/core/SmartImage";
-import { siteContent, cards } from "@/content/content";
+import { getCopy, getCards, type Locale } from "@/content/i18n";
 import * as Icons from "lucide-react";
 
-export function SkillsLife() {
-  const { skillsLife } = siteContent;
+export function SkillsLife({ locale = "zh" }: { locale?: Locale }) {
+  const { skillsLife } = getCopy(locale);
+  const cards = getCards(locale);
   const [flipped, setFlipped] = useState<number[]>([]);
 
   const remainingCount = cards.length - flipped.length;
@@ -57,10 +58,10 @@ export function SkillsLife() {
                   <span className="pointer-events-none absolute -left-10 bottom-0 h-28 w-28 rounded-full bg-white/5" />
                   <Icons.Sparkles className="h-10 w-10 mb-3 opacity-90" />
                   <span className="text-h3 font-serif tracking-wide">
-                    {done ? "已抽完" : "抽一张"}
+                    {done ? skillsLife.doneLabel : skillsLife.drawLabel}
                   </span>
                   <span className="mt-2 text-caption text-white/70">
-                    剩余 {remainingCount} 张
+                    {skillsLife.remainingLabel(remainingCount)}
                   </span>
                 </span>
               </button>
@@ -90,14 +91,22 @@ export function SkillsLife() {
             {flipped.length === 0 ? (
               <div className="flex min-h-[20rem] items-center justify-center rounded-card-lg border border-dashed border-green-primary/30 bg-white/40 text-center">
                 <p className="text-body text-muted px-6">
-                  点击左边的卡牌，翻开我的技能与爱好 →
+                  {skillsLife.emptyHint}
                 </p>
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
                 {flipped.map((id, i) => {
                   const card = cards.find((c) => c.id === id)!;
-                  return <Card key={id} card={card} delay={i * 60} />;
+                  return (
+                    <Card
+                      key={id}
+                      card={card}
+                      skillTag={skillsLife.skillTag}
+                      lifeTag={skillsLife.lifeTag}
+                      delay={i * 60}
+                    />
+                  );
                 })}
               </div>
             )}
@@ -108,15 +117,21 @@ export function SkillsLife() {
   );
 }
 
+type CardData = ReturnType<typeof getCards>[number];
+
 function Card({
   card,
+  skillTag,
+  lifeTag,
   delay = 0,
 }: {
-  card: (typeof cards)[0];
+  card: CardData;
+  skillTag: string;
+  lifeTag: string;
   delay?: number;
 }) {
   const Icon = card.icon ? (Icons as any)[card.icon] : null;
-  const isSkill = card.category === "技能";
+  const isSkill = card.kind === "skill";
 
   return (
     <FadeIn delay={delay}>
@@ -154,7 +169,7 @@ function Card({
 
           {/* 角标花字 */}
           <span className="absolute right-3 top-3 text-caption font-serif italic text-white/60">
-            {isSkill ? "Skill" : "Life"}
+            {isSkill ? skillTag : lifeTag}
           </span>
         </div>
       </div>

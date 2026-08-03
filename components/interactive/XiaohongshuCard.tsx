@@ -8,7 +8,13 @@ import { SmartImage } from "./SmartImage";
  * Chapter 03 — Xiaohongshu. The homepage screenshot carries the nickname and
  * numbers, so it's shown as a clean image card. Clicking opens the homepage.
  */
-export function XiaohongshuCard({ profile }: { profile: XiaohongshuProfile }) {
+export function XiaohongshuCard({
+  profile,
+  label = "小红书 · 主页",
+}: {
+  profile: XiaohongshuProfile;
+  label?: string;
+}) {
   const ready = Boolean(profile.url);
 
   const inner = (
@@ -26,7 +32,7 @@ export function XiaohongshuCard({ profile }: { profile: XiaohongshuProfile }) {
       </div>
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
-          <p className="text-small text-muted">小红书 · 主页</p>
+          <p className="text-small text-muted">{label}</p>
           {profile.intro && (
             <p className="mt-1 text-caption text-muted">{profile.intro}</p>
           )}

@@ -5,10 +5,11 @@ import { Container } from "@/components/core/Container";
 import { Section } from "@/components/core/Section";
 import { FadeIn } from "@/components/core/FadeIn";
 import { Sheep } from "@/components/core/Sheep";
-import { siteContent, contactInfo } from "@/content/content";
+import { contactInfo } from "@/content/content";
+import { getCopy, type Locale } from "@/content/i18n";
 
-export function Contact() {
-  const { contact } = siteContent;
+export function Contact({ locale = "zh" }: { locale?: Locale }) {
+  const { contact } = getCopy(locale);
   const [copied, setCopied] = useState<string | null>(null);
 
   const handleCopy = async (text: string, label: string) => {
@@ -18,9 +19,9 @@ export function Contact() {
   };
 
   const items = [
-    { icon: "✉", label: "邮箱", value: contactInfo.email },
-    { icon: "☎", label: "手机", value: contactInfo.phone },
-    { icon: "❁", label: "微信", value: contactInfo.wechat },
+    { icon: "✉", label: contact.emailLabel, value: contactInfo.email },
+    { icon: "☎", label: contact.phoneLabel, value: contactInfo.phone },
+    { icon: "❁", label: contact.wechatLabel, value: contactInfo.wechat },
   ];
 
   return (
@@ -88,20 +89,20 @@ export function Contact() {
                       {item.label}
                     </span>
                     <span className="text-caption text-muted group-hover:text-green-primary">
-                      {copied === item.label ? "已复制 ✓" : item.value}
+                      {copied === item.label ? contact.copiedLabel : item.value}
                     </span>
                   </button>
                 ))}
               </div>
 
               <p className="mt-10 text-caption text-green-dark/60">
-                点击即可复制
+                {contact.copyHint}
               </p>
 
               {/* 简历下载 */}
               <a
-                href="/zhangyi-resume.pdf"
-                download="张怡-湖南大学.pdf"
+                href={contact.resumeFile}
+                download={contact.resumeFileName}
                 className="mt-6 inline-flex items-center gap-2 rounded-pill bg-green-primary px-6 py-3 text-body font-semibold text-white shadow-subtle transition-all hover:bg-green-primary/90 hover:-translate-y-0.5"
               >
                 <svg
@@ -117,12 +118,14 @@ export function Contact() {
                     d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                   />
                 </svg>
-                下载简历
+                {contact.resumeButton}
               </a>
             </div>
           </div>
 
-          <p className="mt-8 text-center text-caption text-muted">© 2026 张怡</p>
+          <p className="mt-8 text-center text-caption text-muted">
+            {contact.copyright}
+          </p>
         </FadeIn>
       </Container>
     </Section>

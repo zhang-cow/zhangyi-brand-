@@ -13,7 +13,7 @@ export const siteContent = {
   // 01 关于我
   hero: {
     greeting: "Hi，我是张怡",
-    sloganCN: "走进未知，创造价值。",
+    slogan: "走进未知，创造价值。",
     intro: [
       "从校园，到企业。",
       "从课堂，到真实项目。",
@@ -21,6 +21,7 @@ export const siteContent = {
       "希望我可以对你有意义。",
     ],
     cta: "联系我",
+    scrollHint: "向下滑动了解更多",
   },
 
   // 02 教育背景
@@ -33,6 +34,7 @@ export const siteContent = {
     period: "2023.09—至今",
     location: "湖南长沙",
     gpa: "GPA 3.68/4.0",
+    honorsLabel: "荣誉",
     scores: ["雅思 7", "专四优秀（87）", "六级 607"],
     honors: [
       "湖南大学 2024 年度十佳优秀学生记者",
@@ -49,6 +51,7 @@ export const siteContent = {
     subtitle: "Internships",
     jobs: [
       {
+        key: "tidong" as const,
         company: "钛动科技",
         role: "AIGC 广告运营实习生",
         period: "2026.05—2026.07",
@@ -72,6 +75,7 @@ export const siteContent = {
         imageType: "banners" as const,
       },
       {
+        key: "xingbang" as const,
         company: "星邦智能",
         role: "品牌推广实习生",
         period: "2026.01—2026.04",
@@ -95,6 +99,7 @@ export const siteContent = {
         imageType: "photo" as const,
       },
       {
+        key: "meimei" as const,
         company: "美迈科技",
         role: "Temu 平台运营实习生",
         period: "2025.06—2025.08",
@@ -124,6 +129,8 @@ export const siteContent = {
       description:
         "根据广告主需求独立完成脚本构思、AI 生成、剪辑制作到最终交付的完整内容生产流程",
     },
+    wechatCardLabel: "微信公众号 · 阅读原文",
+    xiaohongshuCardLabel: "小红书 · 主页",
     content: [
       {
         platform: "图书馆公众号",
@@ -148,6 +155,12 @@ export const siteContent = {
     flipAllPrompt: "一键全部翻面",
     completeHint: "已看完 9 张",
     resetPrompt: "重新开始",
+    drawLabel: "抽一张",
+    doneLabel: "已抽完",
+    remainingLabel: (n: number) => `剩余 ${n} 张`,
+    emptyHint: "点击左边的卡牌，翻开我的技能与爱好 →",
+    skillTag: "Skill",
+    lifeTag: "Life",
   },
 
   // 06 联系我
@@ -157,6 +170,15 @@ export const siteContent = {
     emailButton: "写邮件给我",
     copyButton: "复制邮箱",
     phoneButton: "电话",
+    emailLabel: "邮箱",
+    phoneLabel: "手机",
+    wechatLabel: "微信",
+    copiedLabel: "已复制 ✓",
+    copyHint: "点击即可复制",
+    resumeButton: "下载简历",
+    resumeFile: "/zhangyi-resume.pdf",
+    resumeFileName: "张怡-湖南大学.pdf",
+    copyright: "© 2026 张怡",
   },
 };
 
@@ -233,6 +255,7 @@ export const xiaohongshu: XiaohongshuProfile = {
 export const cards = [
   {
     id: 1,
+    kind: "skill" as const,
     category: "技能",
     title: "英语",
     detail: "雅思 7 · 专四优秀 87 · 六级 607，可作工作语言",
@@ -242,6 +265,7 @@ export const cards = [
   },
   {
     id: 2,
+    kind: "skill" as const,
     category: "技能",
     title: "AI 工具",
     detail: "熟练使用 Claude Code、WorkBuddy 等 AI Agent 工具",
@@ -251,6 +275,7 @@ export const cards = [
   },
   {
     id: 3,
+    kind: "skill" as const,
     category: "技能",
     title: "内容创作",
     detail: "公众号阅读 20w+，小红书 1300+ 粉、万赞笔记 3 篇",
@@ -260,6 +285,7 @@ export const cards = [
   },
   {
     id: 4,
+    kind: "skill" as const,
     category: "技能",
     title: "设计剪辑",
     detail: "熟练使用 photoshop，canva，剪映等工具",
@@ -269,6 +295,7 @@ export const cards = [
   },
   {
     id: 5,
+    kind: "skill" as const,
     category: "技能",
     title: "沟通协调",
     detail: "作为三下乡总负责人，带领团队获省级奖项",
@@ -278,6 +305,7 @@ export const cards = [
   },
   {
     id: 6,
+    kind: "skill" as const,
     category: "技能",
     title: "跨文化适应",
     detail: "东吴大学一学期学分交换（台湾台北）",
@@ -287,6 +315,7 @@ export const cards = [
   },
   {
     id: 7,
+    kind: "life" as const,
     category: "爱好",
     title: "健身运动",
     detail: "喜欢散步爬山跳舞还有打羽毛球！",
@@ -296,6 +325,7 @@ export const cards = [
   },
   {
     id: 8,
+    kind: "life" as const,
     category: "爱好",
     title: "吉他弹唱",
     detail: "喜欢弹吉他和唱歌~",
@@ -305,6 +335,7 @@ export const cards = [
   },
   {
     id: 9,
+    kind: "life" as const,
     category: "爱好",
     title: "旅行",
     detail: "喜欢探索陌生的地方",

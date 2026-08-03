@@ -3,10 +3,11 @@ import { Section } from "@/components/core/Section";
 import { FadeIn } from "@/components/core/FadeIn";
 import { SmartImage } from "@/components/core/SmartImage";
 import { PhotoWall } from "@/components/interactive/PhotoWall";
-import { siteContent, experienceImages } from "@/content/content";
+import { getCopy, getAssets, type Locale } from "@/content/i18n";
 
-export function Experience() {
-  const { experience } = siteContent;
+export function Experience({ locale = "zh" }: { locale?: Locale }) {
+  const { experience } = getCopy(locale);
+  const { experienceImages } = getAssets(locale);
 
   return (
     <Section id="experience">
@@ -52,7 +53,7 @@ export function Experience() {
 
                   {/* 右侧：配图 */}
                   <div className="lg:col-span-7 bg-gradient-to-br from-[#F2FBF5] to-[#E8F5EE] p-6 lg:p-8 flex items-center">
-                    {job.company === "钛动科技" && (
+                    {job.key === "tidong" && (
                       <div className="grid grid-cols-2 gap-3 w-full">
                         {experienceImages.tidong.slice(0, 4).map((img, i) => (
                           <SmartImage
@@ -73,10 +74,10 @@ export function Experience() {
                         </div>
                       </div>
                     )}
-                    {job.company === "星邦智能" && (
+                    {job.key === "xingbang" && (
                       <PhotoWall images={experienceImages.xingbang} />
                     )}
-                    {job.company === "美迈科技" && (
+                    {job.key === "meimei" && (
                       <PhotoWall images={experienceImages.meimei} />
                     )}
                   </div>

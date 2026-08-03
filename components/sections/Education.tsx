@@ -2,10 +2,11 @@ import { Container } from "@/components/core/Container";
 import { Section } from "@/components/core/Section";
 import { FadeIn } from "@/components/core/FadeIn";
 import { SmartImage } from "@/components/core/SmartImage";
-import { siteContent, educationImage } from "@/content/content";
+import { getCopy, getAssets, type Locale } from "@/content/i18n";
 
-export function Education() {
-  const { education } = siteContent;
+export function Education({ locale = "zh" }: { locale?: Locale }) {
+  const { education } = getCopy(locale);
+  const { educationImage } = getAssets(locale);
 
   // 荣誉按字数排序：短的在上，长的在下
   const sortedHonors = [...education.honors].sort((a, b) => a.length - b.length);
@@ -70,7 +71,9 @@ export function Education() {
 
               {/* 荣誉 - 按字数从短到长排序 */}
               <div>
-                <p className="text-body text-ink font-semibold mb-4">荣誉</p>
+                <p className="text-body text-ink font-semibold mb-4">
+                  {education.honorsLabel}
+                </p>
                 <ul className="space-y-3">
                   {sortedHonors.map((honor, i) => (
                     <li key={i} className="flex items-start gap-3">

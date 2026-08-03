@@ -7,20 +7,20 @@ import { SkillsLife } from "@/components/sections/SkillsLife";
 import { Contact } from "@/components/sections/Contact";
 
 /**
- * 六段式求职作品集
- * 01 关于我 → 02 教育背景 → 03 工作经历 → 04 个人作品 → 05 技能与爱好 → 06 联系我
+ * 六段式求职作品集（中文版，根路径）
+ * 01 关于我 → 02 教育背景 → 03 实习经历 → 04 个人作品 → 05 技能与爱好 → 06 联系我
  */
 export default function Page() {
   return (
     <>
-      <PillNav />
+      <PillNav locale="zh" />
       <main>
-        <Hero />
-        <Education />
-        <Experience />
-        <Works />
-        <SkillsLife />
-        <Contact />
+        <Hero locale="zh" />
+        <Education locale="zh" />
+        <Experience locale="zh" />
+        <Works locale="zh" />
+        <SkillsLife locale="zh" />
+        <Contact locale="zh" />
       </main>
     </>
   );
