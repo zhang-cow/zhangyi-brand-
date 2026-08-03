@@ -5,15 +5,23 @@
 export const siteContentEn = {
   hero: {
     greeting: "Hi, I'm Zhang Yi",
-    slogan: "Step into the unknown, create value.",
+    slogan: "Turning the unfamiliar into value.",
+    // Each inner array is one paragraph; its strings are separate lines.
     intro: [
-      "From campus to industry.",
-      "From coursework to real projects.",
-      "These past few years I've been sharpening what I can do.",
-      "I hope it's something you can use.",
+      [
+        "I enjoy stepping into unfamiliar environments,",
+        "learning fast,",
+        "and turning ideas into real outcomes.",
+      ],
+      [
+        "From university projects to AI marketing internships,",
+        "every experience has shaped the way I think,",
+        "create, and solve problems.",
+      ],
+      ["I'm looking forward to creating something meaningful together."],
     ],
     cta: "Get in touch",
-    scrollHint: "Scroll to learn more",
+    scrollHint: "Explore my work",
   },
 
   education: {
@@ -42,24 +50,24 @@ export const siteContentEn = {
     jobs: [
       {
         key: "tidong" as const,
-        company: "Tidong Technology",
+        company: "Tec-Do Technology",
         role: "AIGC Advertising Operations Intern",
         period: "May 2026 — Jul 2026",
         bullets: [
           {
-            title: "AI creative production & client delivery",
+            title: "AI Creative Production",
             content:
-              "Produced and iterated AI-generated ad creative against overseas advertiser briefs — 500+ banners, 30+ videos and 50+ landing pages in three months. Clients included Trip.com, Shopee, TTS and Zalora; a Trip.com video and a Shopee banner were picked as the team's creatives of the month (averaging over USD 400 daily spend).",
+              "Produced AI-powered advertising creatives for global performance campaigns, delivering **500+** banners, **30+** videos and **50+** landing pages within three months. Supported campaigns across travel, e-commerce and fintech clients. Two creatives became top-performing assets within the team, averaging **USD 400+** daily ad spend.",
           },
           {
-            title: "Creative optimisation",
+            title: "Creative Optimisation",
             content:
-              "Tracked CTR, spend and channel-level metrics to run data analysis, side-by-side creative tests and ad-set optimisation.",
+              "Monitored creative performance through CTR, spend and delivery metrics, identifying optimisation opportunities across ad groups. Refined creative combinations, managed asset lifecycles and supported ongoing campaign performance improvements.",
           },
           {
-            title: "Template testing",
+            title: "Creative Experiments",
             content:
-              "Tested multiple Bundle creative templates and tuned the creative strategy to each app's style; some templates lifted CTR by 23.02% after launch.",
+              "Matched creative templates to different app categories and evaluated post-launch performance across **17** Bundle scenarios. One core template achieved a **23.02%** CTR uplift, contributing to the team's creative testing framework.",
           },
         ],
       },
@@ -70,37 +78,37 @@ export const siteContentEn = {
         period: "Jan 2026 — Apr 2026",
         bullets: [
           {
-            title: "Brand content operations",
+            title: "Brand Content Operations",
             content:
-              "Ran the brand's content matrix across domestic and overseas platforms (WeChat Official Account, WeChat Channels, Douyin, LinkedIn / Instagram / Facebook), producing 20+ articles and 20+ short videos; derivative content passed 30k cumulative views.",
+              "Managed brand content across domestic and overseas social media channels, producing **20+** articles and **20+** short videos. Repurposed campaign content generated **30,000+** cumulative views.",
           },
           {
-            title: "Product marketing & overseas communications",
+            title: "Product Marketing & Global Communications",
             content:
-              "Worked closely on global selling-point positioning and product-line promotion for the flagship AB18(EJ) Plus and the NEO series.",
+              "Supported global product positioning and overseas marketing campaigns for the AB18(EJ) Plus and NEO series, collaborating with cross-functional teams to deliver marketing materials and campaign assets.",
           },
           {
-            title: "Trade show planning",
+            title: "Trade Show Marketing",
             content:
-              "Supported early planning for Bauma China in Shanghai — designed the visitor route through the booth and backed overseas channel comms, livestream execution and show press materials.",
+              "Supported early planning for Bauma China, contributing to exhibition preparation, livestream execution and media materials for global audiences.",
           },
         ],
       },
       {
         key: "meimei" as const,
-        company: "Meimai Technology",
+        company: "Miracle Miles",
         role: "Temu Marketplace Operations Intern",
         period: "Jun 2025 — Aug 2025",
         bullets: [
           {
-            title: "Performance ad optimisation",
+            title: "Performance Advertising Optimisation",
             content:
-              "Ran in-platform ad experiments, using A/B tests to refine targeting, control cost per acquisition and cut wasted impressions. Daily and weekly review cycles lifted store impressions by 10% and conversion rate by 12%.",
+              "Conducted A/B testing to optimise product exposure and advertising performance. Daily and weekly performance reviews increased store impressions by **10%** and conversion rate by **12%**.",
           },
           {
-            title: "Full-lifecycle product operations",
+            title: "Full-cycle Store Operations",
             content:
-              "Owned the DREAM PAIRS Temu store — listing compliance, after-sales tickets and core risk controls. Took products through the full launch flow at a 98% listing approval rate and 100% on-time after-sales response, measurably reducing dispute rates.",
+              "Supported end-to-end operations for the DREAM PAIRS Temu store, including product listing, compliance review, after-sales ticket handling and operational risk control. Maintained a **98%** listing approval rate and **100%** on-time customer response rate.",
           },
         ],
       },
@@ -121,13 +129,13 @@ export const siteContentEn = {
       {
         platform: "University Library WeChat Account",
         description:
-          "Owned topic selection, writing and layout end to end, then reviewed reach, shares and reader comments to steer future topics and headlines. 200k+ total reads, with a single post hitting 8,000 views in one day — an account record — and several pieces winning Hunan University journalism awards.",
+          "Owned topic selection, writing and layout end to end, then reviewed reach, shares and reader comments to steer future topics and headlines. **200k+** total reads, with a single post hitting **8,000** views in one day — an account record — and several pieces winning Hunan University journalism awards.",
         linkText: "Read the article",
       },
       {
         platform: "Xiaohongshu (RED) Profile",
         description:
-          "Run entirely solo, from topic and planning through production, publishing and post-mortem. 1,300+ followers and three posts past 10,000 likes.",
+          "Run entirely solo, from topic and planning through production, publishing and post-mortem. **1,300+** followers and **three** posts past **10,000** likes.",
         linkText: "Visit profile",
       },
     ],
@@ -184,7 +192,8 @@ export const cardCopyEn: Record<
   3: {
     category: "Skill",
     title: "Content creation",
-    detail: "200k+ WeChat reads; 1,300+ RED followers with 3 posts past 10k likes",
+    detail:
+      "**200k+** WeChat reads; **1,300+** RED followers with **3** posts past **10k** likes",
   },
   4: {
     category: "Skill",
@@ -241,9 +250,9 @@ export const assetTextEn = {
       "The Sinoboom team",
     ],
     meimei: [
-      "Meimai Technology staff badge",
-      "A working day at Meimai Technology",
-      "The Meimai Technology team",
+      "Miracle Miles staff badge",
+      "A working day at Miracle Miles",
+      "The Miracle Miles team",
     ],
   },
 };

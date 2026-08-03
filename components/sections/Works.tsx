@@ -1,6 +1,7 @@
 import { Container } from "@/components/core/Container";
 import { Section } from "@/components/core/Section";
 import { FadeIn } from "@/components/core/FadeIn";
+import { RichText } from "@/components/core/RichText";
 import { VideoGrid } from "@/components/interactive/VideoGrid";
 import { WeChatCard } from "@/components/interactive/WeChatCard";
 import { XiaohongshuCard } from "@/components/interactive/XiaohongshuCard";
@@ -43,7 +44,7 @@ export function Works({ locale = "zh" }: { locale?: Locale }) {
                 <div>
                   <h3 className="text-h3 text-ink mb-4">{item.platform}</h3>
                   <p className="text-body text-muted leading-relaxed mb-6">
-                    {item.description}
+                    <RichText text={item.description} />
                   </p>
                   <a
                     href={idx === 0 ? wechatArticle.url : xiaohongshu.url}

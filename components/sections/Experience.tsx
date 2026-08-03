@@ -2,6 +2,7 @@ import { Container } from "@/components/core/Container";
 import { Section } from "@/components/core/Section";
 import { FadeIn } from "@/components/core/FadeIn";
 import { SmartImage } from "@/components/core/SmartImage";
+import { RichText } from "@/components/core/RichText";
 import { PhotoWall } from "@/components/interactive/PhotoWall";
 import { getCopy, getAssets, type Locale } from "@/content/i18n";
 
@@ -44,7 +45,7 @@ export function Experience({ locale = "zh" }: { locale?: Locale }) {
                             {bullet.title}
                           </p>
                           <p className="mt-1 text-caption text-muted leading-relaxed">
-                            {bullet.content}
+                            <RichText text={bullet.content} />
                           </p>
                         </li>
                       ))}

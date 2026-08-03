@@ -5,6 +5,7 @@ import { Container } from "@/components/core/Container";
 import { Section } from "@/components/core/Section";
 import { FadeIn } from "@/components/core/FadeIn";
 import { SmartImage } from "@/components/core/SmartImage";
+import { RichText } from "@/components/core/RichText";
 import { getCopy, getCards, type Locale } from "@/content/i18n";
 import * as Icons from "lucide-react";
 
@@ -163,7 +164,10 @@ function Card({
               {card.title}
             </h3>
             <p className="mt-1 text-[12px] text-white/75 leading-snug">
-              {card.detail}
+              <RichText
+                text={card.detail}
+                strongClassName="font-semibold text-white"
+              />
             </p>
           </div>
 

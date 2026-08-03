@@ -25,9 +25,13 @@ export function Hero({ locale = "zh" }: { locale?: Locale }) {
             </FadeIn>
 
             <FadeIn delay={200}>
-              <div className="mt-10 space-y-2.5 text-body leading-relaxed text-muted">
-                {hero.intro.map((line, i) => (
-                  <p key={i}>{line}</p>
+              <div className="mt-10 space-y-5 text-body leading-relaxed text-muted">
+                {hero.intro.map((para, i) => (
+                  <div key={i} className="space-y-1.5">
+                    {para.map((line, j) => (
+                      <p key={j}>{line}</p>
+                    ))}
+                  </div>
                 ))}
               </div>
             </FadeIn>
