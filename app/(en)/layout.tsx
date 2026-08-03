@@ -4,7 +4,7 @@ import { fontVars } from "../fonts";
 import { SmoothScroll } from "@/components/core/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "Zhang Yi — Step into the unknown, create value",
+  title: "Zhang Yi — Turning the unfamiliar into value",
   description:
     "Portfolio of Zhang Yi — English major at Hunan University, with internships in AIGC advertising, brand marketing and cross-border e-commerce.",
   alternates: {
@@ -12,8 +12,9 @@ export const metadata: Metadata = {
     languages: { "en": "/en/", "zh-CN": "/" },
   },
   openGraph: {
-    title: "Zhang Yi — Step into the unknown, create value",
-    description: "Turning the unfamiliar into value.",
+    title: "Zhang Yi — Turning the unfamiliar into value",
+    description:
+      "English major at Hunan University, with internships in AIGC advertising, brand marketing and cross-border e-commerce.",
     type: "website",
     locale: "en_US",
   },
