@@ -9,9 +9,12 @@ export function Hero({ locale = "zh" }: { locale?: Locale }) {
   const { heroPortrait } = getAssets(locale);
 
   return (
+    // pt on the section clears the fixed PillNav (~82px tall) so the heading
+    // and portrait never sit underneath it — including on short viewports,
+    // where the content outgrows min-h-screen and centring can't help.
     <section
       id="hero"
-      className="relative flex min-h-screen w-full items-center justify-center"
+      className="relative flex min-h-screen w-full items-center justify-center pt-28 lg:pt-32"
     >
       <Container className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:items-start lg:gap-4">
         {/* 左侧：文字 */}
@@ -60,15 +63,20 @@ export function Hero({ locale = "zh" }: { locale?: Locale }) {
         {/* 右侧：人像 — 绿色圆形背景 + 小羊点缀 */}
         <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-start lg:ml-[calc(-1*clamp(2rem,7vw,8rem))]">
           <FadeIn delay={100}>
-            <div className="relative isolate w-[clamp(22rem,40vw,36rem)] lg:mt-[calc(-1*clamp(10rem,19vw,17rem))]">
+            {/*
+              The PNG carries ~36% transparent space above her head, so the
+              element is pulled up to close that gap — but only far enough that
+              her head still clears the fixed nav (see the pt on the section).
+            */}
+            <div className="relative isolate w-[clamp(20rem,36vw,32rem)] lg:mt-[calc(-1*clamp(5rem,12vw,12rem))]">
               {/* 马卡龙淡绿小圆 — 只在人像身后露一点，不压到文字 */}
               <div
                 aria-hidden
-                className="absolute right-[8%] top-[26%] -z-10 aspect-square w-[46%] rounded-full bg-gradient-to-b from-[#E4F5EA] to-[#BCE5CB] opacity-70"
+                className="absolute right-[8%] top-[30%] -z-10 aspect-square w-[46%] rounded-full bg-gradient-to-b from-[#E4F5EA] to-[#BCE5CB] opacity-70"
               />
 
               {/* 小羊 — 与结尾同一只，缓慢浮动 */}
-              <Sheep className="absolute right-[1%] top-[18%] -z-10 w-10 animate-float opacity-90 drop-shadow-sm" />
+              <Sheep className="absolute right-[1%] top-[27%] -z-10 w-10 animate-float opacity-90 drop-shadow-sm" />
               <Sheep className="absolute left-[30%] bottom-[22%] -z-10 w-12 animate-float opacity-90 drop-shadow-sm [animation-delay:2s]" />
               <Sheep className="absolute right-[20%] bottom-[4%] w-10 animate-float opacity-95 drop-shadow-sm [animation-delay:4s]" />
 

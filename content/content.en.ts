@@ -6,17 +6,14 @@ export const siteContentEn = {
   hero: {
     greeting: "Hi, I'm Zhang Yi",
     slogan: "Turning the unfamiliar into value.",
-    // Each inner array is one paragraph; its strings are separate lines.
+    // One sentence per paragraph; lines wrap naturally rather than breaking
+    // at every comma.
     intro: [
       [
-        "I enjoy stepping into unfamiliar environments,",
-        "learning fast,",
-        "and turning ideas into real outcomes.",
+        "I enjoy stepping into unfamiliar environments, learning fast, and turning ideas into real outcomes.",
       ],
       [
-        "From university projects to AI marketing internships,",
-        "every experience has shaped the way I think,",
-        "create, and solve problems.",
+        "From university projects to AI marketing internships, every experience has shaped the way I think, create, and solve problems.",
       ],
       ["I'm looking forward to creating something meaningful together."],
     ],
